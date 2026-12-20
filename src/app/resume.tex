@@ -1,0 +1,190 @@
+%-------------------------
+% Resume in LaTeX
+% Based on the template by Sourabh Bajaj (https://github.com/sb2nov/resume), MIT License
+% Redesigned for Aryan Amit Tiwari
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+% GitHub icon (Overleaf has fontawesome5; falls back to text if it's missing)
+\IfFileExists{fontawesome5.sty}
+  {\usepackage{fontawesome5}}
+  {\newcommand{\faGithub}{\small[GitHub]}}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting: small caps + full-width rule
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Underlined link (used in the header line)
+\newcommand{\ulink}[2]{\href{#1}{\underline{#2}}}
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+% Bold title (left) + date (right) / italic subtitle (left) + italic location (right)
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% Project line: Bold name | italic tech stack | GitHub icon link
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \small
+    \textbf{#1} \href{#2}{\faGithub}
+    \vspace{-7pt}
+}
+
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=-2pt, topsep=2pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \textbf{Aryan Amit Tiwari}} \\ \vspace{3pt}
+    \small
+    \ulink{mailto:aryanamittiwari@gmail.com}{aryanamittiwari@gmail.com} $|$
+    \ulink{https://github.com/AryanAT13}{GitHub} $|$
+    \ulink{https://folio-1-ten.vercel.app/}{Portfolio} $|$
+    \ulink{https://www.linkedin.com/in/aryanamittiwari/}{LinkedIn}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education} 
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Vellore Institute of Technology, Chennai}{Chennai, India}
+      {B.Tech. in Computer Science and Engineering (AI \& ML)}{2023 -- 2027}
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Gen AI Intern}{June 2026 -- Oct. 2026}
+      {VeLyra Labs (Stealth Startup)}{Remote}
+      \resumeItemListStart
+        \resumeItem{Engineered an autonomous multilingual AI agent capable of executing real time transactional state mutations and role based escalations by integrating LLM workflows with a TypeScript monolith.}
+        \resumeItem{Architected a synchronization layer using Redis pub/sub and WebSockets, resolving critical session-eviction vulnerabilities to enable sub-100ms multi-user concurrency.}
+        \resumeItem{Refined contextual data pipelines by expanding database queries to include granular metadata, eliminating hallucination loops and enforcing strict adherence to business constraints.}
+        \resumeItem{Managed secure production deployments via Azure DevOps, configuring KVS via RBAC and enforcing multi-tenant RLS across the PostgreSQL database.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {StakePort: RWAs Fractional Tokenization}{https://github.com/AryanAT13/StakePort}
+          \resumeItemListStart
+            \resumeItem{A Web3 protocol on Ethereum Sepolia for fractionalizing, trading, and acquiring high-value physical assets via factory deployed Solidity smart contracts.}
+            \resumeItem{Engineered an on-chain constant-product AMM with a pool retained swap fee to deepen liquidity, a founder vesting lockup to prevent rug-pulls, and an automated buyout settlement flow validated with Hardhat tests.}
+            \resumeItem{FastAPI AI microservice powering LLM asset prospectuses, SerpAPI + Isolation Forest fairvalue estimation, and a buyer risk-alignment scoring pipeline with PostgreSQL TTL caching with Signin With Ethereum, JWT authentication, IPFS media pinning, and real-time portfolio P\&L and buyoutvault tracking.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {Recon: Quant Research Desk}
+          {https://github.com/AryanAT13/Recon}
+          \resumeItemListStart
+            \resumeItem{A LangGraph multi-agent research desk over a process-isolated evaluator where strategies compile from a typed DSL rather than arbitrary code, eliminating look-ahead bias and execution risk.}
+            \resumeItem{Engineered a statistical gatekeeper combining cost-stressed backtesting, walk-forward ridge forecasting, Deflated Sharpe Ratio, White's Reality Check and a 1-bit sealed holdout.}
+            \resumeItem{SHA-256 hash-chained SQLite ledger and Claim Verifier blocking hallucinated metrics; validated on 50 synthetic benchmarks with 0/15 false discoveries on null worlds (vs. 40\% naive on crew strategies, 100\% naive random search)and 80\% detection at $\beta = 0.3\%$.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {MediVault: Decentralized Health Ledger}{https://github.com/AryanAT13/MediVault}
+          \resumeItemListStart
+            \resumeItem{A decentralized unified health ledger that grants patients absolute sovereign ownership of their medical history using Web3 architecture by writing Solidity smart contracts, integrated via Ethers.js, to enforce granular access control.}
+            \resumeItem{Minimized gas overhead by streaming medical uploads through a Node.js/Multer middleware to IPFS \& minting only CIDs on-chain, while reconstructing active hospital permissions off-chain via event log filtering instead of storing gas heavy arrays.}
+            \resumeItem{Client-side AES-256 encryption prior to upload with asym MetaMask key exchange ensuring 0 knowledge storage.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {EcoLoop: Autonomous Building Energy Controller}{https://github.com/AryanAT13/Ecoloop}
+          \resumeItemListStart
+            \resumeItem{Built a multi-agent building controller optimizing EnergyPlus HVAC simulations to cut energy use while keeping thermal comfort.}
+            \resumeItem{Decoupled an LLM strategy engine, a deterministic setpoint supervisor and a Guardian safety shield enforcing thermodynamic limits with self-repairing, fault-tolerant data pipelines.}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages:}{ Python, TypeScript, C/C++, SQL, Java, Solidity} \\
+     \textbf{AI \& ML:}{ LLMs, RAG, Autonomous Agents, Prompt Engineering, FineTuning, PyTorch, Deep Learning} \\
+     \textbf{Frameworks \& Backend:}{ LangGraph, LangChain, Hugging Face, n8n, FastAPI, Node.js, REST/GraphQL APIs} \\
+     \textbf{Web3:}{ Blockchain, Solidity, Smart Contracts, Ethers.js, Cryptography} \\
+     \textbf{Databases \& Cloud:}{ PostgreSQL, Redis, SQLite, AWS, Azure, Docker}
+    }}
+ \end{itemize}
+
+
+%-----------CERTIFICATIONS & INTERESTS-----------
+\section{Certifications \& Interests}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Certifications:}{ NPTEL: E-Business (IIT-K), Business Fundamentals (IIT-B) $|$ IBM: Gen AI} \\
+     \textbf{Interests:}{ Open Source, Decentralized Systems, Quantitative Finance \& Algorithmic Trading}
+    }}
+ \end{itemize}
+
+%-------------------------------------------
+\end{document}

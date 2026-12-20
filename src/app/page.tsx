@@ -90,7 +90,7 @@ export default function Home() {
 
           <section className="mt-6 flex flex-wrap items-center gap-4">
             {/* Plain <a> for a file: next/link would prefetch the PDF on every visit. */}
-            <a href="/Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="/Resume_Aryan.pdf" target="_blank" rel="noopener noreferrer">
               <Button variant="outline">
                 <span className="font-semibold">Resume</span>
                 <FileDown className="ml-2 size-5" />
